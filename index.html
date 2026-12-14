@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<body>
+    <h1>{{ .PageTitle }}</h1>
+    <p>Coucou {{ .UserName }}</p>
+    <ul>
+        {{ range .Posts }}
+        <li>
+            {{ if not .Date.IsZero }}<time>{{ .Date.Format "2006-01-02" }}</time> — {{ end }}
+            <a href="/posts/{{ .Slug }}">{{ .Title }}</a>
+        </li>
+        {{ end }}
+    </ul>
+</body>
